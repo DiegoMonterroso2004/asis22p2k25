@@ -22,8 +22,6 @@ USE `bdasis22p2k25` ;
 --
 
 DROP TABLE IF EXISTS `Tbl_Aplicacion`;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `Tbl_Aplicacion` (
   `Pk_Id_Aplicacion` int NOT NULL,
   `Fk_Id_Reporte_Aplicacion` int DEFAULT NULL,
@@ -33,26 +31,24 @@ CREATE TABLE `Tbl_Aplicacion` (
   PRIMARY KEY (`Pk_Id_Aplicacion`),
   KEY `Fk_Aplicacion_Reporte` (`Fk_Id_Reporte_Aplicacion`),
   CONSTRAINT `Fk_Aplicacion_Reporte` FOREIGN KEY (`Fk_Id_Reporte_Aplicacion`) REFERENCES `Tbl_Reportes` (`Pk_Id_Reporte`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
---
--- Dumping data for table `Tbl_Aplicacion`
---
-
-LOCK TABLES `Tbl_Aplicacion` WRITE;
-/*!40000 ALTER TABLE `Tbl_Aplicacion` DISABLE KEYS */;
-INSERT INTO `Tbl_Aplicacion` VALUES (1,NULL,'Gestion de empleado','Se gestionan los empleados del hotel',_binary ''),(2,NULL,'Empleado','Prueba Empleado',_binary ''),(3,NULL,'Gestion De Empleados','prueba permisos',_binary ''),(4,NULL,'Empleados','Formulario de empleados',_binary ''),(5,NULL,'Administracion','Formularios de administracion',_binary ''),(6,NULL,'Modulos','Gestion de Modulos',_binary ''),(7,NULL,'Prueba Dll','Prueba de cambios de Dll',_binary '');
-/*!40000 ALTER TABLE `Tbl_Aplicacion` ENABLE KEYS */;
-UNLOCK TABLES;
+INSERT INTO `Tbl_Aplicacion` VALUES
+(1,NULL,'Gestion de empleado','Se gestionan los empleados del hotel',1),
+(2,NULL,'Empleado','Prueba Empleado',1),
+(3,NULL,'Gestion De Empleados','prueba permisos',1),
+(4,NULL,'Empleados','Formulario de empleados',1),
+(5,NULL,'Administracion','Formularios de administracion',1),
+(6,NULL,'Modulos','Gestion de Modulos',1),
+(7,NULL,'Prueba Dll','Prueba de cambios de Dll',1);
 
 --
 -- Table structure for table `Tbl_Asignacion_Modulo_Aplicacion`
 --
 
+
+
 DROP TABLE IF EXISTS `Tbl_Asignacion_Modulo_Aplicacion`;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `Tbl_Asignacion_Modulo_Aplicacion` (
   `Fk_Id_Modulo` int NOT NULL,
   `Fk_Id_Aplicacion` int NOT NULL,
@@ -60,8 +56,7 @@ CREATE TABLE `Tbl_Asignacion_Modulo_Aplicacion` (
   KEY `Fk_AsigAplicacion` (`Fk_Id_Aplicacion`),
   CONSTRAINT `Fk_AsigAplicacion` FOREIGN KEY (`Fk_Id_Aplicacion`) REFERENCES `Tbl_Aplicacion` (`Pk_Id_Aplicacion`),
   CONSTRAINT `Fk_AsigModulo` FOREIGN KEY (`Fk_Id_Modulo`) REFERENCES `Tbl_Modulo` (`Pk_Id_Modulo`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 --
 -- Dumping data for table `Tbl_Asignacion_Modulo_Aplicacion`
@@ -78,8 +73,6 @@ UNLOCK TABLES;
 --
 
 DROP TABLE IF EXISTS `Tbl_Asignar_Perfil_Cliente`;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `Tbl_Asignar_Perfil_Cliente` (
   `Fk_Id_Perfil` int NOT NULL,
   `Fk_Id_Cliente` int NOT NULL,
@@ -87,9 +80,7 @@ CREATE TABLE `Tbl_Asignar_Perfil_Cliente` (
   KEY `Fk_AsigCliente` (`Fk_Id_Cliente`),
   CONSTRAINT `Fk_AsigCliente` FOREIGN KEY (`Fk_Id_Cliente`) REFERENCES `Tbl_Cliente` (`Pk_Id_Cliente`),
   CONSTRAINT `Fk_AsigPerfil` FOREIGN KEY (`Fk_Id_Perfil`) REFERENCES `Tbl_Perfil` (`Pk_Id_Perfil`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
-
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 --
 -- Dumping data for table `Tbl_Asignar_Perfil_Cliente`
 --
@@ -104,8 +95,6 @@ UNLOCK TABLES;
 --
 
 DROP TABLE IF EXISTS `Tbl_Bitacora`;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `Tbl_Bitacora` (
   `Pk_Id_Bitacora` int NOT NULL AUTO_INCREMENT,
   `Fk_Id_Usuario` int DEFAULT NULL,
@@ -120,8 +109,7 @@ CREATE TABLE `Tbl_Bitacora` (
   KEY `Fk_Bitacora_Aplicacion` (`Fk_Id_Aplicacion`),
   CONSTRAINT `Fk_Bitacora_Aplicacion` FOREIGN KEY (`Fk_Id_Aplicacion`) REFERENCES `Tbl_Aplicacion` (`Pk_Id_Aplicacion`),
   CONSTRAINT `Fk_Bitacora_Usuario` FOREIGN KEY (`Fk_Id_Usuario`) REFERENCES `Tbl_Usuario` (`Pk_Id_Usuario`)
-) ENGINE=InnoDB AUTO_INCREMENT=631 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
+) ENGINE=InnoDB AUTO_INCREMENT=631;
 
 --
 -- Dumping data for table `Tbl_Bitacora`
@@ -138,8 +126,6 @@ UNLOCK TABLES;
 --
 
 DROP TABLE IF EXISTS `Tbl_Bloqueo_Usuario`;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `Tbl_Bloqueo_Usuario` (
   `Pk_Id_Bloqueo` int NOT NULL AUTO_INCREMENT,
   `Fk_Id_Usuario` int DEFAULT NULL,
@@ -152,8 +138,7 @@ CREATE TABLE `Tbl_Bloqueo_Usuario` (
   KEY `Fk_Bloqueo_Bitacora` (`Fk_Id_Bitacora`),
   CONSTRAINT `Fk_Bloqueo_Bitacora` FOREIGN KEY (`Fk_Id_Bitacora`) REFERENCES `Tbl_Bitacora` (`Pk_Id_Bitacora`),
   CONSTRAINT `Fk_Bloqueo_Usuario` FOREIGN KEY (`Fk_Id_Usuario`) REFERENCES `Tbl_Usuario` (`Pk_Id_Usuario`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 --
 -- Dumping data for table `Tbl_Bloqueo_Usuario`
@@ -169,8 +154,6 @@ UNLOCK TABLES;
 --
 
 DROP TABLE IF EXISTS `Tbl_Cliente`;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `Tbl_Cliente` (
   `Pk_Id_Cliente` int NOT NULL,
   `Cmp_Nombres_Cliente` varchar(50) DEFAULT NULL,
@@ -180,8 +163,7 @@ CREATE TABLE `Tbl_Cliente` (
   `Cmp_Estado_Cliente` bit(1) DEFAULT NULL,
   `Cmp_Nacionalidad_Cliente` varchar(50) DEFAULT NULL,
   PRIMARY KEY (`Pk_Id_Cliente`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 --
 -- Dumping data for table `Tbl_Cliente`
@@ -198,8 +180,6 @@ UNLOCK TABLES;
 --
 
 DROP TABLE IF EXISTS `Tbl_Correo_Cliente`;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `Tbl_Correo_Cliente` (
   `Pk_Id_Correo` int NOT NULL,
   `Fk_Id_Cliente` int DEFAULT NULL,
@@ -207,8 +187,7 @@ CREATE TABLE `Tbl_Correo_Cliente` (
   PRIMARY KEY (`Pk_Id_Correo`),
   KEY `Fk_Correo_Cliente` (`Fk_Id_Cliente`),
   CONSTRAINT `Fk_Correo_Cliente` FOREIGN KEY (`Fk_Id_Cliente`) REFERENCES `Tbl_Cliente` (`Pk_Id_Cliente`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 --
 -- Dumping data for table `Tbl_Correo_Cliente`
@@ -224,8 +203,6 @@ UNLOCK TABLES;
 --
 
 DROP TABLE IF EXISTS `Tbl_Empleado`;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `Tbl_Empleado` (
   `Pk_Id_Empleado` int NOT NULL AUTO_INCREMENT,
   `Cmp_Nombres_Empleado` varchar(50) DEFAULT NULL,
@@ -238,8 +215,7 @@ CREATE TABLE `Tbl_Empleado` (
   `Cmp_Fecha_Nacimiento_Empleado` date DEFAULT NULL,
   `Cmp_Fecha_Contratacion__Empleado` date DEFAULT NULL,
   PRIMARY KEY (`Pk_Id_Empleado`)
-) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
+) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4;
 
 --
 -- Dumping data for table `Tbl_Empleado`
@@ -256,16 +232,13 @@ UNLOCK TABLES;
 --
 
 DROP TABLE IF EXISTS `Tbl_Modulo`;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `Tbl_Modulo` (
   `Pk_Id_Modulo` int NOT NULL,
   `Cmp_Nombre_Modulo` varchar(50) DEFAULT NULL,
   `Cmp_Descripcion_Modulo` varchar(50) DEFAULT NULL,
   `Cmp_Estado_Modulo` bit(1) NOT NULL,
   PRIMARY KEY (`Pk_Id_Modulo`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 --
 -- Dumping data for table `Tbl_Modulo`
@@ -282,8 +255,6 @@ UNLOCK TABLES;
 --
 
 DROP TABLE IF EXISTS `Tbl_Nit_Cliente`;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `Tbl_Nit_Cliente` (
   `Pk_Id_Nit` int NOT NULL,
   `Fk_Id_Cliente` int DEFAULT NULL,
@@ -291,8 +262,7 @@ CREATE TABLE `Tbl_Nit_Cliente` (
   PRIMARY KEY (`Pk_Id_Nit`),
   KEY `Fk_Nit_Cliente` (`Fk_Id_Cliente`),
   CONSTRAINT `Fk_Nit_Cliente` FOREIGN KEY (`Fk_Id_Cliente`) REFERENCES `Tbl_Cliente` (`Pk_Id_Cliente`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 --
 -- Dumping data for table `Tbl_Nit_Cliente`
@@ -308,8 +278,6 @@ UNLOCK TABLES;
 --
 
 DROP TABLE IF EXISTS `Tbl_Numero_Cliente`;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `Tbl_Numero_Cliente` (
   `Pk_Id_Numero` int NOT NULL,
   `Fk_Id_Cliente` int DEFAULT NULL,
@@ -317,8 +285,7 @@ CREATE TABLE `Tbl_Numero_Cliente` (
   PRIMARY KEY (`Pk_Id_Numero`),
   KEY `Fk_Numero_Cliente` (`Fk_Id_Cliente`),
   CONSTRAINT `Fk_Numero_Cliente` FOREIGN KEY (`Fk_Id_Cliente`) REFERENCES `Tbl_Cliente` (`Pk_Id_Cliente`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 --
 -- Dumping data for table `Tbl_Numero_Cliente`
@@ -334,8 +301,6 @@ UNLOCK TABLES;
 --
 
 DROP TABLE IF EXISTS `Tbl_Perfil`;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `Tbl_Perfil` (
   `Pk_Id_Perfil` int NOT NULL AUTO_INCREMENT,
   `Cmp_Puesto_Perfil` varchar(50) DEFAULT NULL,
@@ -343,8 +308,7 @@ CREATE TABLE `Tbl_Perfil` (
   `Cmp_Estado_Perfil` bit(1) NOT NULL,
   `Cmp_Tipo_Perfil` int DEFAULT NULL,
   PRIMARY KEY (`Pk_Id_Perfil`)
-) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
+) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb4;
 
 --
 -- Dumping data for table `Tbl_Perfil`
@@ -361,8 +325,6 @@ UNLOCK TABLES;
 --
 
 DROP TABLE IF EXISTS `Tbl_Permiso_Perfil_Aplicacion`;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `Tbl_Permiso_Perfil_Aplicacion` (
   `Fk_Id_Modulo` int NOT NULL,
   `Fk_Id_Perfil` int NOT NULL,
@@ -378,8 +340,7 @@ CREATE TABLE `Tbl_Permiso_Perfil_Aplicacion` (
   CONSTRAINT `Fk_PermisoPerfil` FOREIGN KEY (`Fk_Id_Perfil`) REFERENCES `Tbl_Perfil` (`Pk_Id_Perfil`),
   CONSTRAINT `Fk_PermisoPerfil_Aplic` FOREIGN KEY (`Fk_Id_Aplicacion`) REFERENCES `Tbl_Aplicacion` (`Pk_Id_Aplicacion`),
   CONSTRAINT `Fk_PermisoPerfil_Modulo` FOREIGN KEY (`Fk_Id_Modulo`) REFERENCES `Tbl_Modulo` (`Pk_Id_Modulo`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 --
 -- Dumping data for table `Tbl_Permiso_Perfil_Aplicacion`
@@ -396,8 +357,6 @@ UNLOCK TABLES;
 --
 
 DROP TABLE IF EXISTS `Tbl_Permiso_Usuario_Aplicacion`;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `Tbl_Permiso_Usuario_Aplicacion` (
   `Fk_Id_Usuario` int NOT NULL,
   `Fk_Id_Aplicacion` int NOT NULL,
@@ -413,8 +372,7 @@ CREATE TABLE `Tbl_Permiso_Usuario_Aplicacion` (
   CONSTRAINT `Fk_PermisoAplicacion` FOREIGN KEY (`Fk_Id_Aplicacion`) REFERENCES `Tbl_Aplicacion` (`Pk_Id_Aplicacion`),
   CONSTRAINT `Fk_PermisoModulo` FOREIGN KEY (`Fk_Id_Modulo`) REFERENCES `Tbl_Modulo` (`Pk_Id_Modulo`),
   CONSTRAINT `Fk_PermisoUsuario` FOREIGN KEY (`Fk_Id_Usuario`) REFERENCES `Tbl_Usuario` (`Pk_Id_Usuario`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 --
 -- Dumping data for table `Tbl_Permiso_Usuario_Aplicacion`
@@ -431,16 +389,13 @@ UNLOCK TABLES;
 --
 
 DROP TABLE IF EXISTS `Tbl_Reportes`;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `Tbl_Reportes` (
   `Pk_Id_Reporte` int NOT NULL,
   `Cmp_Titulo_Reporte` varchar(50) DEFAULT NULL,
   `Cmp_Ruta_Reporte` varchar(50) DEFAULT NULL,
   `Cmp_Fecha_Reporte` date DEFAULT NULL,
   PRIMARY KEY (`Pk_Id_Reporte`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 --
 -- Dumping data for table `Tbl_Reportes`
@@ -457,8 +412,6 @@ UNLOCK TABLES;
 --
 
 DROP TABLE IF EXISTS `Tbl_Salario_Empleado`;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `Tbl_Salario_Empleado` (
   `Pk_Id_Salario` int NOT NULL,
   `Fk_Id_Empleado` int DEFAULT NULL,
@@ -469,8 +422,7 @@ CREATE TABLE `Tbl_Salario_Empleado` (
   PRIMARY KEY (`Pk_Id_Salario`),
   KEY `Fk_Salario_Empleado` (`Fk_Id_Empleado`),
   CONSTRAINT `Fk_Salario_Empleado` FOREIGN KEY (`Fk_Id_Empleado`) REFERENCES `Tbl_Empleado` (`Pk_Id_Empleado`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 --
 -- Dumping data for table `Tbl_Salario_Empleado`
@@ -486,8 +438,6 @@ UNLOCK TABLES;
 --
 
 DROP TABLE IF EXISTS `Tbl_Token_RestaurarContrasena`;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `Tbl_Token_RestaurarContrasena` (
   `Pk_Id_Token` int NOT NULL AUTO_INCREMENT,
   `Fk_Id_Usuario` int DEFAULT NULL,
@@ -499,8 +449,7 @@ CREATE TABLE `Tbl_Token_RestaurarContrasena` (
   PRIMARY KEY (`Pk_Id_Token`),
   KEY `Fk_Token_Usuario` (`Fk_Id_Usuario`),
   CONSTRAINT `Fk_Token_Usuario` FOREIGN KEY (`Fk_Id_Usuario`) REFERENCES `Tbl_Usuario` (`Pk_Id_Usuario`)
-) ENGINE=InnoDB AUTO_INCREMENT=6 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
+) ENGINE=InnoDB AUTO_INCREMENT=6 DEFAULT CHARSET=utf8mb4;
 
 --
 -- Dumping data for table `Tbl_Token_RestaurarContrasena`
@@ -517,8 +466,6 @@ UNLOCK TABLES;
 --
 
 DROP TABLE IF EXISTS `Tbl_Usuario`;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `Tbl_Usuario` (
   `Pk_Id_Usuario` int NOT NULL AUTO_INCREMENT,
   `Fk_Id_Empleado` int DEFAULT NULL,
@@ -532,9 +479,7 @@ CREATE TABLE `Tbl_Usuario` (
   PRIMARY KEY (`Pk_Id_Usuario`),
   KEY `Fk_Usuario_Empleado` (`Fk_Id_Empleado`),
   CONSTRAINT `Fk_Usuario_Empleado` FOREIGN KEY (`Fk_Id_Empleado`) REFERENCES `Tbl_Empleado` (`Pk_Id_Empleado`) ON DELETE RESTRICT ON UPDATE RESTRICT
-) ENGINE=InnoDB AUTO_INCREMENT=22 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
-
+) ENGINE=InnoDB AUTO_INCREMENT=22 DEFAULT CHARSET=utf8mb4;
 --
 -- Dumping data for table `Tbl_Usuario`
 --
@@ -550,8 +495,6 @@ UNLOCK TABLES;
 --
 
 DROP TABLE IF EXISTS `Tbl_Usuario_Perfil`;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `Tbl_Usuario_Perfil` (
   `Fk_Id_Usuario` int NOT NULL,
   `Fk_Id_Perfil` int NOT NULL,
@@ -559,8 +502,7 @@ CREATE TABLE `Tbl_Usuario_Perfil` (
   KEY `Fk_UsuarioPerfil_Perfil` (`Fk_Id_Perfil`),
   CONSTRAINT `Fk_UsuarioPerfil_Perfil` FOREIGN KEY (`Fk_Id_Perfil`) REFERENCES `Tbl_Perfil` (`Pk_Id_Perfil`),
   CONSTRAINT `Fk_UsuarioPerfil_Usuario` FOREIGN KEY (`Fk_Id_Usuario`) REFERENCES `Tbl_Usuario` (`Pk_Id_Usuario`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 --
 -- Dumping data for table `Tbl_Usuario_Perfil`
@@ -573,13 +515,7 @@ INSERT INTO `Tbl_Usuario_Perfil` VALUES (1,1),(4,1);
 UNLOCK TABLES;
 /*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
 
-/*!40101 SET SQL_MODE=@OLD_SQL_MODE */;
-/*!40014 SET FOREIGN_KEY_CHECKS=@OLD_FOREIGN_KEY_CHECKS */;
-/*!40014 SET UNIQUE_CHECKS=@OLD_UNIQUE_CHECKS */;
-/*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
-/*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;
-/*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
-/*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
+
 
 -- Dump completed on 2025-09-26 15:47:30
 tbl_aplicacion
